@@ -28,7 +28,6 @@ const KNOWN = new Set([
   "gbp",
   "areas",
   "logo",
-  "reviews",
   "rush",
   "care",
   "ready",
@@ -80,7 +79,6 @@ export function parseEstimateQuery(search: string): EstimateInput | null {
   if (params.has("gbp")) next.linkGoogleBusiness = flag(params.get("gbp"));
   if (params.has("areas")) next.serviceAreaPages = flag(params.get("areas"));
   if (params.has("logo")) next.logoRefresh = flag(params.get("logo"));
-  if (params.has("reviews")) next.extraReviewRounds = clamp(whole(Number(params.get("reviews"))), 0, 6);
   if (params.has("rush")) next.rush = flag(params.get("rush"));
   if (isOneOf(params.get("care"), CARE)) next.care = params.get("care") as CareId;
   if (isOneOf(params.get("ready"), READY)) next.readiness = params.get("ready") as Readiness;

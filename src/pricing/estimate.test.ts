@@ -71,7 +71,6 @@ describe("approved price sheet", () => {
     expect(ADDONS.extraPageCustomCents).toBe(29_500);
     expect(ADDONS.copyPerPageCents).toBe(15_000);
     expect(ADDONS.copyFivePageSetCents).toBe(60_000);
-    expect(ADDONS.extraReviewCents).toBe(25_000);
     expect(ADDONS.logoRefreshCents).toBe(45_000);
     expect(ADDONS.serviceAreaSetCents).toBe(60_000);
     expect(ADDONS.rushRate).toBe(0.25);
@@ -146,10 +145,9 @@ describe("packages", () => {
     expect(calculate(input({ tier: "optimum", contentPages: 6 })).oneTimeCents).toBe(217_500);
   });
 
-  it("adds the service-area set, logo refresh, and extra review rounds", () => {
+  it("adds the service-area set and logo refresh", () => {
     expect(calculate(input({ serviceAreaPages: true })).oneTimeCents).toBe(180_000);
     expect(calculate(input({ logoRefresh: true })).oneTimeCents).toBe(165_000);
-    expect(calculate(input({ extraReviewRounds: 2 })).oneTimeCents).toBe(170_000);
     expect(calculate(input({ copyPages: 3 })).oneTimeCents).toBe(165_000);
     expect(calculate(input({ copyPages: 5 })).oneTimeCents).toBe(180_000);
   });
@@ -172,7 +170,6 @@ describe("packages", () => {
         copyPages: 5,
         serviceAreaPages: true,
         logoRefresh: true,
-        extraReviewRounds: 1,
         rush: true,
         care: "care",
       }),
@@ -183,13 +180,12 @@ describe("packages", () => {
       ["copy", 60_000],
       ["areas", 60_000],
       ["logo", 45_000],
-      ["reviews", 25_000],
-      ["rush", 84_875],
+      ["rush", 78_625],
     ]);
-    expect(estimate.oneTimeCents).toBe(424_375);
+    expect(estimate.oneTimeCents).toBe(393_125);
     expect(estimate.care?.cents).toBe(12_900);
     expect(estimate.payment.kind).toBe("half");
-    expect(estimate.payment.parts.map((part) => part.cents)).toEqual([212_188, 212_187]);
+    expect(estimate.payment.parts.map((part) => part.cents)).toEqual([196_563, 196_562]);
     expectBalanced(estimate);
   });
 
@@ -202,11 +198,10 @@ describe("packages", () => {
         rush: true,
         care: "care",
         serviceAreaPages: true,
-        extraReviewRounds: 1,
       }),
     );
     expect(estimate.oneTimeCents).toBeNull();
-    expect(estimate.display).toEqual({ kind: "quote", addonCents: 45_000 + 30_000 + 25_000 });
+    expect(estimate.display).toEqual({ kind: "quote", addonCents: 45_000 + 30_000 });
     expect(estimate.lines.find((line) => line.id === "package")?.amountCents).toBeNull();
     expect(estimate.lines.some((line) => line.id === "rush")).toBe(false);
     expect(estimate.lines.some((line) => line.id === "areas")).toBe(false);

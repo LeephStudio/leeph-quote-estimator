@@ -87,7 +87,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .box svg{display:none;color:var(--on-teal)}
 .is-disabled .dot,.is-disabled .box{border-color:var(--hair);background:transparent}
 
-/* Stepper (pages, copy pages, review rounds) */
+.row.included-row{cursor:default}
+.row.included-row:hover{background:none}
+.row.included-row > span:first-child{grid-column:2}
+.row.included-row > .price{grid-column:3;color:var(--ink-2)}
+
+/* Stepper (pages, copy pages) */
 .row.stepper-row{cursor:default;grid-template-columns:minmax(0,1fr) auto;padding-left:20px}
 .row.stepper-row:hover{background:none}
 .stepper{display:inline-grid;grid-template-columns:48px 44px 48px;align-items:center;border:1px solid var(--control);border-radius:var(--radius);height:48px}

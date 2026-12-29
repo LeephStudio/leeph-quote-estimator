@@ -12,7 +12,6 @@ export const DEFAULT_INPUT: EstimateInput = {
   linkGoogleBusiness: false,
   serviceAreaPages: false,
   logoRefresh: false,
-  extraReviewRounds: 0,
   rush: false,
   care: "none",
   readiness: "ready",

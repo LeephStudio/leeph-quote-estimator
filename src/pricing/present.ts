@@ -151,7 +151,7 @@ export function buildSummaryText(estimate: Estimate, contact: Contact): string {
     `- ${gbpLine(estimate)}`,
     `- Service-area page set: ${input.serviceAreaPages ? "Yes, $600" : "No"}`,
     `- Logo refresh: ${input.logoRefresh ? "Yes. Cleanup or modernization, not a new identity." : "No"}`,
-    `- Extra review rounds: ${input.extraReviewRounds}${estimate.reviewsIncluded ? ` (${estimate.reviewsIncluded} included)` : ""}`,
+    `- Revisions until you’re happy, within the agreed pages.`,
     `- Rush: ${input.rush ? "Yes" : "No"}`,
     `- ${READINESS_LABEL[input.readiness]}`,
     "",
