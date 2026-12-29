@@ -12,7 +12,6 @@ export const ADDONS = {
   extraPageCustomCents: 29_500,
   copyPerPageCents: 15_000,
   copyFivePageSetCents: 60_000,
-  extraReviewCents: 25_000,
   logoRefreshCents: 45_000,
   serviceAreaSetCents: 60_000,
   rushRate: 0.25,
@@ -66,7 +65,6 @@ export type TierDefinition = {
   name: string;
   priceCents: number | null;
   includedPages: number | null;
-  includedReviews: number | null;
   privacyIncluded: boolean;
   cardLine: string;
   pageNote: string;
@@ -79,7 +77,6 @@ export const TIERS: Record<TierId, TierDefinition> = {
     name: "Seed",
     priceCents: 50_000,
     includedPages: 1,
-    includedReviews: 1,
     privacyIncluded: false,
     cardLine: "One page for a visit, a booking, or a contact.",
     pageNote:
@@ -92,7 +89,7 @@ export const TIERS: Record<TierId, TierDefinition> = {
       "Mobile-first",
       "Basic SEO: title, description, share image, and headings",
       "A Google Maps link or embed",
-      "1 review round",
+      "Revisions until you’re happy, within the agreed pages.",
       "Handover into your own Framer account",
       "You send the text, logo, and photos before we start",
     ],
@@ -102,7 +99,6 @@ export const TIERS: Record<TierId, TierDefinition> = {
     name: "Essentials",
     priceCents: 120_000,
     includedPages: 3,
-    includedReviews: 1,
     privacyIncluded: true,
     cardLine: "Three pages for trades and quote-driven businesses.",
     pageNote:
@@ -113,7 +109,7 @@ export const TIERS: Record<TierId, TierDefinition> = {
       "1 quote-request form",
       "Google Business Profile linked",
       "Basic SEO",
-      "1 review round",
+      "Revisions until you’re happy, within the agreed pages.",
       "Handover into your own Framer account",
       "You own the site once it is paid in full",
     ],
@@ -123,7 +119,6 @@ export const TIERS: Record<TierId, TierDefinition> = {
     name: "Optimum",
     priceCents: 200_000,
     includedPages: 5,
-    includedReviews: 2,
     privacyIncluded: false,
     cardLine: "A small site, including a move off an old one.",
     pageNote:
@@ -134,7 +129,7 @@ export const TIERS: Record<TierId, TierDefinition> = {
       "1 contact form",
       "Checked at 3 breakpoints",
       "Basic SEO, and redirects when we are replacing a site",
-      "2 review rounds",
+      "Revisions until you’re happy, within the agreed pages.",
       "Handover into your own Framer account",
       "You own the site once it is paid in full",
     ],
@@ -145,7 +140,6 @@ export const TIERS: Record<TierId, TierDefinition> = {
     priceCents: 400_000,
     // Optimum is up to 5 pages. Growth adds Careers, so that page is not an extra-page fee.
     includedPages: 6,
-    includedReviews: 3,
     privacyIncluded: false,
     cardLine: "Careers, a CMS, and several forms.",
     pageNote:
@@ -156,7 +150,7 @@ export const TIERS: Record<TierId, TierDefinition> = {
       "Multiple forms",
       "Framer CMS for a blog, roles, or services",
       "Richer motion, and a custom component if a page needs one",
-      "3 review rounds",
+      "Revisions until you’re happy, within the agreed pages.",
       "Handover into your own Framer account",
       "You own the site once it is paid in full",
     ],
@@ -166,7 +160,6 @@ export const TIERS: Record<TierId, TierDefinition> = {
     name: "Custom web app",
     priceCents: null,
     includedPages: null,
-    includedReviews: null,
     privacyIncluded: false,
     cardLine: "A product or code build, quoted in writing.",
     pageNote:

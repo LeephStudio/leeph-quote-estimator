@@ -78,7 +78,7 @@ Deep links set a starting point. Unknown keys are ignored.
 | `tier` | `seed`, `essentials`, `optimum`, `growth`, or `custom` |
 | `for` | `trades`, `one-page`, `revamp`, `hiring`, or `product` |
 | `pages`, `layout` | Page count, and `standard` or `custom` extra-page layout |
-| `copy`, `reviews` | Copywriting pages, extra review rounds |
+| `copy` | Copywriting pages |
 | `action` | `link`, `simple-form`, or `quote-form` |
 | `forms` | `multiple` or `one` |
 | `site`, `gbp`, `areas`, `logo`, `rush` | `1` turns the option on |
@@ -93,6 +93,7 @@ Example: `?embed=1&tier=growth&care=plus`
 - Extra pages are $175 (standard layout) or $295 (custom layout).
 - Copywriting is $150 a page, or $600 for a 5-page set, then $150 for each page past 5.
 - Rush is 25% of the one-time build (package plus add-ons), not of Care, and it is about half the normal timeline.
+- Revisions until you’re happy, within the agreed pages.
 - The public estimator shows standard published rates.
 - Projects under $5,000 are 50% at kickoff and 50% before publish. At $5,000 or more, payment is 40% / 30% / 30%. Essentials at exactly $1,200 can also be 3 payments of $400. Seed at exactly $500 is 2 payments of $250.
 - Care Lite is Seed only. Care plans are not added onto a custom code build.

@@ -20,7 +20,6 @@ import type {
 
 const PAGE_CAP = 30;
 const COPY_CAP = 30;
-const REVIEW_CAP = 10;
 
 export function copywritingCents(pages: number): number {
   const count = whole(pages);
@@ -99,7 +98,6 @@ function normalize(input: EstimateInput): EstimateInput {
     tier,
     contentPages: clamp(whole(input.contentPages || 1), 1, PAGE_CAP),
     copyPages: clamp(whole(input.copyPages), 0, COPY_CAP),
-    extraReviewRounds: clamp(whole(input.extraReviewRounds), 0, REVIEW_CAP),
   };
 }
 
@@ -158,15 +156,6 @@ export function calculate(input: EstimateInput): Estimate {
       id: "logo",
       label: "Logo refresh",
       amountCents: ADDONS.logoRefreshCents,
-    });
-  }
-
-  if (normalized.extraReviewRounds > 0) {
-    const count = normalized.extraReviewRounds;
-    lines.push({
-      id: "reviews",
-      label: `${count} extra review ${count === 1 ? "round" : "rounds"}`,
-      amountCents: count * ADDONS.extraReviewCents,
     });
   }
 
@@ -237,7 +226,6 @@ export function calculate(input: EstimateInput): Estimate {
       extra,
       privacyIncluded: tier.privacyIncluded,
     },
-    reviewsIncluded: tier.includedReviews,
   };
 }
 
@@ -279,7 +267,7 @@ function turnaroundFor(input: EstimateInput): string[] {
   if (input.tier === "seed") {
     lines.push("First draft within 2 business days of your content and the deposit.");
     lines.push(
-      "Launch about 5 business days after that content arrives, assuming one quick review round.",
+      "Launch about 5 business days after that content arrives. Revisions until you’re happy, within the agreed pages.",
     );
   } else if (input.tier === "custom") {
     lines.push("The build timeline is part of the written quote.");
@@ -324,7 +312,7 @@ function buildNotices(
     notices.push({
       id: "multiple-forms",
       suggestTier: "growth",
-      body: "Growth ($4,000) is the package with more than one form. It also includes Careers, Framer CMS, richer motion, and 3 review rounds.",
+      body: "Growth ($4,000) is the package with more than one form. It also includes Careers, Framer CMS, and richer motion. Revisions until you’re happy, within the agreed pages.",
     });
   }
 

@@ -37,10 +37,6 @@ export function AddonsStep({
   const pageLabel = custom ? "Screens to discuss" : input.tier === "essentials" ? "Content pages" : "Pages";
   const copyLine = estimate.lines.find((line) => line.id === "copy");
   const copyPrice = input.copyPages > 0 ? formatMoney(copyLine?.amountCents ?? 0) : `From ${formatMoney(ADDONS.copyPerPageCents)}`;
-  const included = estimate.reviewsIncluded;
-  const reviewHint =
-    (included != null ? `${included} review ${included === 1 ? "round is" : "rounds are"} included. ` : "") +
-    "Extra rounds are $250 each.";
   const action = ACTIONS.find((item) => item.value === input.mainAction) ?? ACTIONS[0];
   const summary = `${action.title} · ${input.multipleForms ? "Several forms" : "One form"} · ${input.hasExistingSite ? "Replacing a site" : "New site"}`;
 
@@ -124,15 +120,13 @@ export function AddonsStep({
             price={formatMoney(ADDONS.logoRefreshCents)}
             onSelect={() => onPatch({ logoRefresh: !input.logoRefresh })}
           />
-          <Stepper
-            id="reviews"
-            label="Extra review rounds"
-            hint={reviewHint}
-            value={input.extraReviewRounds}
-            min={0}
-            max={6}
-            onChange={(extraReviewRounds) => onPatch({ extraReviewRounds })}
-          />
+          <div className="row included-row">
+            <span>
+              <span className="name">Revisions</span>
+              <span className="desc">Until you’re happy, within the agreed pages.</span>
+            </span>
+            <span className="price num">Included</span>
+          </div>
         </div>
 
         <details

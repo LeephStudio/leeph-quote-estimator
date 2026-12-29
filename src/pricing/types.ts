@@ -28,7 +28,6 @@ export type EstimateInput = {
   linkGoogleBusiness: boolean;
   serviceAreaPages: boolean;
   logoRefresh: boolean;
-  extraReviewRounds: number;
   rush: boolean;
   care: CareId;
   readiness: Readiness;
@@ -102,5 +101,4 @@ export type Estimate = {
     extra: number;
     privacyIncluded: boolean;
   };
-  reviewsIncluded: number | null;
 };
